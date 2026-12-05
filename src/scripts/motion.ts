@@ -86,3 +86,20 @@ export function bindActivityPanel(root: HTMLElement): void {
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); }); // 바깥(backdrop) 클릭
   dialog.addEventListener('close', () => opener?.focus());
 }
+
+/** data-copy 값을 클립보드에 넣고 버튼 글자를 2초간 "복사됨"으로 바꾼다. 클립보드를 못 쓰면 아무것도 안 한다(옆의 mailto 링크가 대신한다). */
+export function bindCopy(btn: HTMLElement): void {
+  const label = btn.querySelector<HTMLElement>('[aria-live]') ?? btn;
+  const text = label.textContent;
+  let timer = 0;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+    } catch {
+      return;
+    }
+    label.textContent = '복사됨';
+    clearTimeout(timer);
+    timer = window.setTimeout(() => (label.textContent = text), 2000);
+  });
+}

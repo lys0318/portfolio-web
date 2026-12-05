@@ -36,6 +36,12 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
     <main id="main">
       <slot />
     </main>
+    <footer class="foot">
+      <div class="wrap row">
+        <p>© 2026 이윤성</p>
+        <p class="made">Astro로 만들고 직접 다듬었습니다.</p>
+      </div>
+    </footer>
   </body>
 </html>
 
@@ -45,4 +51,6 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
     background: #fff; color: #111; padding: 10px 14px; border-radius: 10px; font-weight: 700;
   }
   .skip:focus { top: 12px; }
+  .foot { border-top: 1px solid var(--line); padding-block: 28px 36px; font-size: 13.5px; color: var(--faint); }
+  .row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 </style>

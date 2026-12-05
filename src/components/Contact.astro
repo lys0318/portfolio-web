@@ -1,0 +1,94 @@
+---
+const EMAIL = 'tosca0318@gmail.com';
+const GITHUB = 'https://github.com/lys0318';
+const live = [
+  { name: '오목보드', label: 'omokboard.com', href: 'https://omokboard.com' },
+  { name: 'Testier', label: 'test-tier.com', href: 'https://test-tier.com' },
+  { name: '하우웨더유', label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.howweatheryou.app' },
+  { name: '하우웨더유', label: 'how-weather-u.pages.dev', href: 'https://how-weather-u.pages.dev' },
+  { name: 'classmate', label: 'github.com/lys0318/classmate-skill', href: 'https://github.com/lys0318/classmate-skill' },
+  { name: '무임승차 내려!', label: 'nofreeride.netlify.app', href: 'https://nofreeride.netlify.app' },
+  { name: 'LearnAI', label: 'learnai-woad.vercel.app', href: 'https://learnai-woad.vercel.app' },
+];
+---
+<section id="contact" class="section">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow-label">Contact</p>
+      <h2 class="closing">보이지 않던 문제를<br />데이터로 드러내고,<br /><span class="acc">끝까지 만들어</span> 증명하겠습니다.</h2>
+      <p class="lead">버스가 없어 못 탄 수요를 찾아낸 것처럼, 숨어 있는 문제를 찾아 실제로 쓰이는 도구로 완성하는 일을 가장 잘하고 싶습니다.</p>
+
+      <dl class="info">
+        <div>
+          <dt>Email</dt>
+          <dd class="mail">
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            <button type="button" class="copy" data-copy={EMAIL}><span aria-live="polite">주소 복사</span></button>
+          </dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd><a href={GITHUB} target="_blank" rel="noopener noreferrer">github.com/lys0318</a></dd>
+        </div>
+      </dl>
+      <div class="cta">
+        <a class="pill w" href={`mailto:${EMAIL}`}>메일 보내기</a>
+        <a class="pill o" href="/portfolio.pdf" download="이윤성_포트폴리오_2026.pdf">PDF 포트폴리오 ↓</a>
+      </div>
+    </div>
+
+    <div class="try">
+      <p class="label">지금 써 볼 수 있는 것</p>
+      <ul>
+        {live.map((l) => (
+          <li>
+            <a href={l.href} target="_blank" rel="noopener noreferrer">
+              <span class="n">{l.name}</span>
+              <span class="u">{l.label} <span aria-hidden="true">↗</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  #contact { overflow: hidden; }
+  .glow {
+    position: absolute; inset: auto -10% -40% -10%; height: 80%; pointer-events: none;
+    background:
+      radial-gradient(40% 60% at 25% 70%, rgba(255, 122, 61, 0.22), transparent 70%),
+      radial-gradient(40% 60% at 70% 80%, rgba(139, 92, 246, 0.24), transparent 70%);
+    filter: blur(20px);
+  }
+  .grid { position: relative; display: grid; grid-template-columns: 1fr 440px; gap: 64px; align-items: start; }
+  .closing { margin-top: 14px; font-size: clamp(32px, 4.6vw, 52px); font-weight: 820; line-height: 1.22; letter-spacing: -0.035em; }
+  .acc { color: #ff9a6b; }
+  .lead { margin-top: 22px; max-width: 540px; font-size: 16.5px; color: var(--muted); line-height: 1.75; }
+  .info { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 20px 48px; }
+  .info dt { font-size: 13px; font-weight: 700; color: var(--faint); margin-bottom: 6px; }
+  .info dd { font-size: 17px; font-weight: 650; }
+  .info a { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+  .info a:hover { text-decoration-color: currentColor; }
+  .mail { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .copy {
+    min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2);
+    font-size: 13px; font-weight: 650; color: var(--muted); transition: color 0.2s, border-color 0.2s;
+  }
+  .copy:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.5); }
+  .cta { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .label { font-size: 13px; font-weight: 700; color: var(--faint); margin-bottom: 12px; }
+  .try ul { border-top: 1px solid var(--line); }
+  .try a {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 56px; padding: 10px 4px;
+    border-bottom: 1px solid var(--line); transition: background-color 0.2s, padding 0.2s;
+  }
+  .try a:hover { background: rgba(255, 255, 255, 0.03); padding-inline: 12px; }
+  .try .n { font-size: 15.5px; font-weight: 700; white-space: nowrap; }
+  .try .u { font-size: 13.5px; color: var(--muted); text-align: right; overflow-wrap: anywhere; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; gap: 48px; } }
+  @media (prefers-reduced-motion: reduce) { .try a, .try a:hover { transition: none; } }
+</style>

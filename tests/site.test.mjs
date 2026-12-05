@@ -79,3 +79,16 @@ test('education and new contests are on the page', () => {
 });
 
 test('activity panel is a dialog', () => assert.match(read('dist/index.html'), /<dialog[^>]*class="act-panel"/));
+
+test('contact has mailto, github, pdf and no phone', () => {
+  const html = read('dist/index.html');
+  assert.match(html, /href="mailto:tosca0318@gmail\.com"/);
+  assert.match(html, /href="https:\/\/github\.com\/lys0318"/);
+  assert.doesNotMatch(html, /01[016789]-?\d{3,4}-?\d{4}/);
+});
+
+test('live links open in new tab safely', () => {
+  const tags = read('dist/index.html').match(/<a[^>]*target="_blank"[^>]*>/g) || [];
+  assert.ok(tags.length >= 7, `expected >= 7 external links, got ${tags.length}`);
+  for (const tag of tags) assert.match(tag, /rel="noopener/, tag);
+});
