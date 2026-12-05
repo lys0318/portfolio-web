@@ -1,0 +1,89 @@
+:root {
+  --bg: #0e0d10;
+  --bg-2: #15131a;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.07);
+  --line: rgba(255, 255, 255, 0.12);
+  --line-2: rgba(255, 255, 255, 0.22);
+  --text: #f4f2f7;
+  --muted: #b7b2c0;
+  --faint: #8f8a99;
+  --g1: #ff7a3d;
+  --g2: #f0458f;
+  --g3: #8b5cf6;
+  --grad: linear-gradient(90deg, var(--g1), var(--g2) 45%, var(--g3));
+  --radius: 16px;
+  --maxw: 1180px;
+  --pad: clamp(20px, 4vw, 40px);
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  color-scheme: dark;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.65;
+  letter-spacing: -0.015em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+::selection { background: rgba(240, 69, 143, 0.45); color: #fff; }
+:focus-visible { outline: 2px solid var(--g2); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--pad); }
+.section { position: relative; padding-block: clamp(88px, 12vw, 140px); }
+.eyebrow-label { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.section-title { font-size: clamp(30px, 4.2vw, 46px); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; margin-top: 10px; }
+.section-lead { color: var(--muted); font-size: clamp(15px, 1.5vw, 17px); max-width: 640px; margin-top: 14px; }
+
+.grad {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.pill:hover { transform: translateY(-2px); }
+.pill.w { background: #fff; color: #111; }
+.pill.o { border: 1px solid var(--line-2); color: var(--text); background: rgba(255, 255, 255, 0.03); }
+.pill.o:hover { border-color: rgba(255, 255, 255, 0.5); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* 화면 밖에 나간 요소는 애니메이션을 멈춘다 (motion.ts의 pauseOffscreen) */
+[data-paused] *, [data-paused] { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
