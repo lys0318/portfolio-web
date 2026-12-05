@@ -67,24 +67,55 @@ export function bindTilt(selector: string): void {
   });
 }
 
-/** [data-activity=id] 버튼 → <template id="act-id"> 내용을 패널 하나에 채워 연다. 닫으면 누른 버튼으로 포커스가 돌아간다. */
+/** 모달 공통: 닫기 버튼·바깥 클릭으로 닫고, 닫히면 연 버튼으로 포커스를 돌려준다. 반환값으로 연다. */
+function wireDialog(dialog: HTMLDialogElement): (opener: HTMLElement) => void {
+  let opener: HTMLElement | null = null;
+  dialog.querySelector('[data-close]')?.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); }); // 바깥(backdrop) 클릭
+  dialog.addEventListener('close', () => opener?.focus());
+  return (btn) => { opener = btn; dialog.showModal(); };
+}
+
+/** [data-activity=id] 버튼 → <template id="act-id"> 내용을 패널 하나에 채워 연다. */
 export function bindActivityPanel(root: HTMLElement): void {
   const dialog = root.querySelector<HTMLDialogElement>('dialog.act-panel')!;
   const body = dialog.querySelector<HTMLElement>('.p-body')!;
-  let opener: HTMLElement | null = null;
+  const open = wireDialog(dialog);
   root.querySelectorAll<HTMLElement>('[data-activity]').forEach((btn) =>
     btn.addEventListener('click', () => {
       const tpl = root.querySelector<HTMLTemplateElement>(`#act-${btn.dataset.activity}`);
       if (!tpl) return;
       body.replaceChildren(tpl.content.cloneNode(true));
       dialog.setAttribute('aria-label', body.querySelector('.p-title')?.textContent ?? '활동 상세');
-      opener = btn;
-      dialog.showModal();
+      open(btn);
     }),
   );
-  dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); }); // 바깥(backdrop) 클릭
-  dialog.addEventListener('close', () => opener?.focus());
+}
+
+/** [data-open=i] 버튼 → dialog.lightbox에 i번째 큰 이미지. ←/→(버튼·키)로 넘기고 Esc로 닫는다. */
+export function bindGallery(root: HTMLElement): void {
+  const dialog = root.querySelector<HTMLDialogElement>('dialog.lightbox');
+  if (!dialog) return;
+  const items: { src: string; alt: string }[] = JSON.parse(dialog.dataset.items ?? '[]');
+  const img = dialog.querySelector('img')!;
+  const counter = dialog.querySelector('.lb-count');
+  const open = wireDialog(dialog);
+  let i = 0;
+  const show = (n: number) => {
+    i = (n + items.length) % items.length;
+    img.src = items[i].src;
+    img.alt = items[i].alt;
+    if (counter) counter.textContent = `${i + 1} / ${items.length}`;
+  };
+  root.querySelectorAll<HTMLElement>('[data-open]').forEach((btn) =>
+    btn.addEventListener('click', () => { show(Number(btn.dataset.open)); open(btn); }),
+  );
+  dialog.querySelector('[data-prev]')?.addEventListener('click', () => show(i - 1));
+  dialog.querySelector('[data-next]')?.addEventListener('click', () => show(i + 1));
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(i - 1);
+    else if (e.key === 'ArrowRight') show(i + 1);
+  });
 }
 
 /** data-copy 값을 클립보드에 넣고 버튼 글자를 2초간 "복사됨"으로 바꾼다. 클립보드를 못 쓰면 아무것도 안 한다(옆의 mailto 링크가 대신한다). */

@@ -92,3 +92,30 @@ test('live links open in new tab safely', () => {
   assert.ok(tags.length >= 7, `expected >= 7 external links, got ${tags.length}`);
   for (const tag of tags) assert.match(tag, /rel="noopener/, tag);
 });
+
+test('14 detail pages exist with og meta', () => {
+  for (const s of SLUGS) {
+    const html = read(`dist/projects/${s}/index.html`);
+    assert.match(html, /<meta property="og:title"/);
+    assert.match(html, /<meta property="og:image" content="https?:\/\//);
+  }
+});
+
+test('detail pages stand alone', () => {
+  for (const s of SLUGS) {
+    const html = read(`dist/projects/${s}/index.html`);
+    assert.match(html, /href="\/#projects"/);
+    assert.match(html, /class="nav"/);
+  }
+});
+
+test('prev/next chain covers all projects', () => {
+  for (const s of SLUGS) assert.equal(count(read(`dist/projects/${s}/index.html`), /class="pn-link"/g), 2, s);
+});
+
+test('private repos are labeled', () => {
+  assert.match(read('dist/projects/privacy-lens/index.html'), /비공개 저장소/);
+  assert.match(read('dist/projects/omokboard/index.html'), /github\.com\/lys0318\/Omokboard/);
+});
+
+test('og default image exists', () => assert.ok(statSync('dist/og-default.png').size > 10_000));
