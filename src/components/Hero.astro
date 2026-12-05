@@ -39,13 +39,9 @@ import ProjectLane from './ProjectLane.astro';
     display: inline-flex; align-items: center; gap: 9px;
     font-size: 14px; font-weight: 600; color: #ece7f4;
     padding: 7px 15px; border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(14, 13, 16, 0.55); /* 뒤 오로라 위에서도 대비 4.5:1 이상 */
   }
-  .badge i { width: 7px; height: 7px; border-radius: 50%; background: #3fcf8e; animation: ping 2.2s infinite; }
-  @keyframes ping {
-    0% { box-shadow: 0 0 0 0 rgba(63, 207, 142, 0.55); }
-    70%, 100% { box-shadow: 0 0 0 8px rgba(63, 207, 142, 0); }
-  }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: #3fcf8e; }
   h1 {
     margin-top: 22px;
     font-size: clamp(34px, 5.4vw, 68px); font-weight: 820; line-height: 1.16; letter-spacing: -0.035em;

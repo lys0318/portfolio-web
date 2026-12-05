@@ -19,7 +19,7 @@ cover: ../../assets/shots/tt_result.jpg
 gallery: [../../assets/shots/tt_result.jpg, ../../assets/shots/tt_picker.jpg, ../../assets/shots/tt_grad_elective_card.jpg, ../../assets/shots/tt_m_menu.jpg]
 ---
 
-### 내가 맡은 부분
+## 내가 맡은 부분
 
 - **졸업요건 분석** — 선택과목 이수현황 패널, 학기 ↔ 필수과목 자동 동기화와 통합 집계를 추천 직전 확인 화면까지 연결했습니다.
 - **균형교양 6개 영역** — 영역 표시·필터·우선순위·추천 배지. 영역 데이터와 API는 백엔드까지 직접 작업했습니다.

@@ -15,7 +15,6 @@ const live = [
   <div class="glow" aria-hidden="true"></div>
   <div class="wrap grid">
     <div>
-      <p class="eyebrow-label">Contact</p>
       <h2 class="closing">보이지 않던 문제를<br />데이터로 드러내고,<br /><span class="acc">끝까지 만들어</span> 증명하겠습니다.</h2>
       <p class="lead">버스가 없어 못 탄 수요를 찾아낸 것처럼, 숨어 있는 문제를 찾아 실제로 쓰이는 도구로 완성하는 일을 가장 잘하고 싶습니다.</p>
 
@@ -64,17 +63,17 @@ const live = [
     filter: blur(20px);
   }
   .grid { position: relative; display: grid; grid-template-columns: 1fr 440px; gap: 64px; align-items: start; }
-  .closing { margin-top: 14px; font-size: clamp(32px, 4.6vw, 52px); font-weight: 820; line-height: 1.22; letter-spacing: -0.035em; }
+  .closing { font-size: clamp(32px, 4.6vw, 52px); font-weight: 820; line-height: 1.22; letter-spacing: -0.035em; }
   .acc { color: #ff9a6b; }
   .lead { margin-top: 22px; max-width: 540px; font-size: 16.5px; color: var(--muted); line-height: 1.75; }
   .info { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 20px 48px; }
   .info dt { font-size: 13px; font-weight: 700; color: var(--faint); margin-bottom: 6px; }
   .info dd { font-size: 17px; font-weight: 650; }
-  .info a { text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
+  .info a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 4px; }
   .info a:hover { text-decoration-color: currentColor; }
   .mail { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .copy {
-    min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line-2);
+    min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2);
     font-size: 13px; font-weight: 650; color: var(--muted); transition: color 0.2s, border-color 0.2s;
   }
   .copy:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.5); }

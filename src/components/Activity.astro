@@ -12,7 +12,6 @@ const MONTHS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 ---
 <section id="activity" class="section" data-activity-root>
   <div class="wrap">
-    <p class="eyebrow-label">Activity</p>
     <h2 class="section-title">활동과 기록</h2>
     <p class="section-lead">학력, 수상, 대회와 2026년의 기록입니다. 항목을 누르면 자세한 내용이 열립니다.</p>
 
@@ -90,7 +89,7 @@ const MONTHS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   ))}
 
   <dialog class="act-panel" aria-label="활동 상세">
-    <button type="button" class="close" aria-label="닫기" data-close>✕</button>
+    <button type="button" class="close" aria-label="닫기" data-close><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="p-body"></div>
   </dialog>
 </section>
@@ -147,7 +146,7 @@ const MONTHS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   @media (max-width: 900px) {
     .lists { grid-template-columns: 1fr; }
   }
-  @media (max-width: 720px) {
+  @media (max-width: 960px) {
     .axis { display: none; }
     .track { display: grid; grid-template-columns: 1fr; border-left: 1px solid var(--line); padding-left: 18px; margin-left: 4px; }
     .track li { grid-column: auto !important; }
@@ -167,7 +166,7 @@ const MONTHS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   @keyframes slideIn { from { transform: translateX(40px); opacity: 0; } }
   .close {
     position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid var(--line); font-size: 16px; color: var(--muted);
+    border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted);
   }
   .close:hover { color: var(--text); border-color: var(--line-2); }
   .act-panel :global(.p-kind) { font-size: 13px; font-weight: 700; color: var(--faint); }

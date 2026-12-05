@@ -1,26 +1,25 @@
 ---
 const principles = [
   {
-    n: '01', k: '설계를 먼저 쓴다', t: '지시가 구체적이어야 결과도 정확합니다',
+    k: '설계를 먼저 쓴다', t: '지시가 구체적이어야 결과도 정확합니다',
     d: '"지도 좀 고쳐줘"는 엉뚱한 곳을 고쳤습니다. 이후 프로젝트마다 설계 문서와 구현 계획을 먼저 쓰고, 그 기준으로 AI와 작업합니다.',
   },
   {
-    n: '02', k: '말이 아니라 측정', t: '"빨라진다"던 제안, 실측 4.8ms → 5.3ms',
+    k: '말이 아니라 측정', t: '"빨라진다"던 제안, 실측 4.8ms → 5.3ms',
     d: '성능은 직접 재고, 비용 추정은 실제 청구서와 0.7% 안에서 맞춘 뒤에야 썼습니다. 흔들린 측정은 버리고 다시 쟀습니다.',
   },
   {
-    n: '03', k: 'AI의 판단도 평가한다', t: 'Claude 선택 1 : 규칙 선택 3',
+    k: 'AI의 판단도 평가한다', t: 'Claude 선택 1 : 규칙 선택 3',
     d: '투자 봇에서 AI와 규칙을 나란히 기록해 역할을 다시 나눴고, 스킬이 제때 선택되는지도 평가 세트로 쟀습니다.',
   },
   {
-    n: '04', k: '숫자와 결과는 사람이 진다', t: '추정은 추정이라고, 한계는 한계라고',
+    k: '숫자와 결과는 사람이 진다', t: '추정은 추정이라고, 한계는 한계라고',
     d: '실측과 추정치를 화면에 구분했고, 예측이 단순 가정보다 낫지 않다는 결과도 숨기지 않았습니다. 개인정보 가림은 실데이터로 검증했습니다.',
   },
 ];
 ---
 <section id="how" class="section">
   <div class="wrap">
-    <p class="eyebrow-label">How I work with AI</p>
     <h2 class="section-title">AI가 빠르게 만들고,<br /><span class="lt">측정과 판단은 제가 책임집니다.</span></h2>
 
     <div class="layout">
@@ -32,7 +31,7 @@ const principles = [
       <ol class="cards">
         {principles.map((p) => (
           <li class="card">
-            <p class="k"><span>{p.n}</span> · {p.k}</p>
+            <p class="k">{p.k}</p>
             <h3>{p.t}</h3>
             <p class="d">{p.d}</p>
           </li>
@@ -55,8 +54,7 @@ const principles = [
     transition: border-color 0.25s, transform 0.25s;
   }
   .card:hover { border-color: var(--line-2); transform: translateY(-3px); }
-  .k { font-size: 13px; font-weight: 700; color: var(--faint); }
-  .k span { color: #ffb38f; }
+  .k { font-size: 13px; font-weight: 700; color: #ffb38f; }
   .card h3 { margin-top: 14px; font-size: 19px; font-weight: 760; line-height: 1.4; letter-spacing: -0.02em; }
   .d { margin-top: 10px; font-size: 14.5px; color: var(--muted); line-height: 1.7; }
   @media (max-width: 960px) {

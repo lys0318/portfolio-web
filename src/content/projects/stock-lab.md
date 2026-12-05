@@ -18,14 +18,14 @@ cover: ../../assets/shots/stock_backtest.jpg
 gallery: [../../assets/shots/stock_backtest.jpg, ../../assets/shots/stock_compare.jpg, ../../assets/shots/stock_forecast.jpg, ../../assets/shots/stock_analogs.jpg]
 ---
 
-### 연구 도구
+## 연구 도구
 
 - **전략 11개를 한 번에 비교** — 같은 기간·비용으로 수익률 순위표, 샤프 지수·CAGR 지표.
 - **미래 정보 누수 차단** — 신호는 그날 종가까지, 체결은 다음 거래일 시가.
 - **실제 데이터** — 토스증권 API 일봉, 휴장일 달력을 실제 무거래일 189일과 대조.
 - **예측도 정직하게** — 최근 468거래일로 채점한 결과 방향 적중률 53.6%, 80% 범위 적중률 70.9%. 중앙 예측이 '가격 유지' 가정보다 낫지 않다는 결과를 화면에 그대로 표시했습니다.
 
-### 작업이 적으면 병렬이 이득이 아니다 — AWS에서 직접 재 봤습니다
+## 작업이 적으면 병렬이 이득이 아니다 — AWS에서 직접 재 봤습니다
 
 | AWS Fargate 완료 시간 | 작업자 1 | 4 | 16 | 64 |
 | --- | --- | --- | --- | --- |

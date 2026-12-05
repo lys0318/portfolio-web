@@ -26,7 +26,7 @@ repo: https://github.com/lys0318/classmate-skill
 <span class="t-acc">이해도 퀴즈(3문제)를 지금 풀까요?  1. 지금  2. 나중에</span>
 </div>
 
-### 설치 · Claude Code
+## 설치 · Claude Code
 
 ```
 /plugin marketplace add lys0318/classmate-skill

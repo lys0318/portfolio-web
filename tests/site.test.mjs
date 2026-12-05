@@ -1,7 +1,7 @@
 // 빌드 결과(dist/)를 검사한다. `npm test`가 빌드 후 실행한다.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 
 const read = (p) => readFileSync(p, 'utf8');
 const count = (s, re) => (s.match(re) || []).length;
@@ -119,3 +119,25 @@ test('private repos are labeled', () => {
 });
 
 test('og default image exists', () => assert.ok(statSync('dist/og-default.png').size > 10_000));
+
+test('no eyebrow kickers above section headings', () => {
+  assert.doesNotMatch(read('dist/index.html'), /class="eyebrow-label"/);
+});
+
+test('detail pages do not skip heading levels', () => {
+  for (const s of SLUGS) {
+    const html = read(`dist/projects/${s}/index.html`);
+    const h3 = html.indexOf('<h3'), h2 = html.indexOf('<h2');
+    assert.ok(h3 === -1 || (h2 !== -1 && h2 < h3), s);
+  }
+});
+
+test('site font is one subset that covers every character the pages use', () => {
+  assert.equal(count(read('dist/index.html'), /@font-face/g), 1);
+  assert.ok(existsSync('dist/fonts/pretendard-subset.woff2'));
+  const chars = new Set(read('scripts/font-chars.txt'));
+  const missing = new Set();
+  for (const f of readdirSync('dist', { recursive: true }).filter((f) => /\.(html|js)$/.test(f)))
+    for (const ch of read(`dist/${f}`)) if (ch.codePointAt(0) > 0x7e && !chars.has(ch)) missing.add(ch);
+  assert.deepEqual([...missing], [], '글자가 늘었으면 `npm run font`로 폰트를 다시 만드세요');
+});

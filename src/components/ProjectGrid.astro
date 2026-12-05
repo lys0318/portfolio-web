@@ -13,7 +13,6 @@ const num = (n: number) => String(n).padStart(2, '0');
 ---
 <section id="projects" class="section" data-grid>
   <div class="wrap">
-    <p class="eyebrow-label">Projects</p>
     <h2 class="section-title">14개의 프로젝트</h2>
     <p class="section-lead">공공데이터 대시보드부터 Google Play 앱, AI 에이전트 도구까지. 카드를 누르면 자세한 내용과 화면을 볼 수 있습니다.</p>
 
@@ -32,7 +31,7 @@ const num = (n: number) => String(n).padStart(2, '0');
             <span class="glow" aria-hidden="true"></span>
             <span class="thumb">
               {p.data.cover ? (
-                <Image src={p.data.cover} alt={`${p.data.title} 화면`} width={720} quality={72} style={`view-transition-name: shot-${p.id}`} />
+                <Image src={p.data.cover} alt={`${p.data.title} 화면`} widths={[400, 720]} sizes="(max-width: 600px) 92vw, (max-width: 960px) 46vw, 380px" quality={72} style={`view-transition-name: shot-${p.id}`} />
               ) : (
                 <span class="placeholder" style={`view-transition-name: shot-${p.id}`}><span>{p.data.title}</span></span>
               )}
@@ -53,7 +52,7 @@ const num = (n: number) => String(n).padStart(2, '0');
 <style>
   .filters { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
-    min-height: 40px; padding: 0 16px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--muted);
+    min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 14.5px; font-weight: 600; color: var(--muted);
     border: 1px solid var(--line); background: var(--surface); transition: color 0.2s, background-color 0.2s, border-color 0.2s;
   }
   .chip:hover { color: var(--text); border-color: var(--line-2); }

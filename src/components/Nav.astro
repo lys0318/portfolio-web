@@ -8,7 +8,7 @@ const links = [
 ---
 <header class="nav">
   <div class="inner">
-    <a class="logo" href="/" aria-label="이윤성 포트폴리오 처음으로">LYS<span class="grad">.</span></a>
+    <a class="logo" href="/" aria-label="LYS. 이윤성 포트폴리오 처음으로">LYS<span class="dot">.</span></a>
     <nav aria-label="주요 메뉴">
       <ul>
         {links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
@@ -30,20 +30,21 @@ const links = [
     max-width: var(--maxw); margin-inline: auto; padding: 0 var(--pad);
     height: 64px; display: flex; align-items: center; gap: 28px;
   }
-  .logo { font-weight: 850; font-size: 19px; letter-spacing: -0.02em; }
+  .logo { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; font-weight: 850; font-size: 19px; letter-spacing: -0.02em; }
+  .dot { color: var(--g2); }
   nav { margin-left: auto; }
   ul { display: flex; gap: 26px; }
-  ul a { font-size: 14.5px; color: var(--muted); transition: color 0.2s; padding: 10px 0; }
+  ul a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14.5px; color: var(--muted); transition: color 0.2s; }
   ul a:hover { color: var(--text); }
   .pdf {
-    font-size: 13.5px; font-weight: 700; padding: 8px 14px; border-radius: 999px;
+    display: inline-flex; align-items: center; min-height: 44px; font-size: 13.5px; font-weight: 700; padding: 0 16px; border-radius: 999px;
     border: 1px solid var(--line-2); transition: background-color 0.2s, border-color 0.2s;
   }
   .pdf:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.45); }
   @media (max-width: 560px) {
     .inner { gap: 14px; height: 58px; }
-    ul { gap: 14px; }
-    ul a { font-size: 13.5px; }
-    .pdf { padding: 7px 11px; font-size: 12.5px; }
+    ul { gap: 2px; }
+    ul a { font-size: 13.5px; padding-inline: 7px; min-width: 44px; justify-content: center; }
+    .pdf { padding: 0 12px; font-size: 12.5px; }
   }
 </style>
