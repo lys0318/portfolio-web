@@ -22,3 +22,25 @@ test('index has lang ko and section anchors', () => {
   for (const id of ['about', 'projects', 'activity', 'how', 'contact']) assert.match(html, new RegExp(`id="${id}"`));
   assert.match(html, /href="\/portfolio\.pdf"/);
 });
+
+test('tech lane has 18 icons duplicated for loop', () => {
+  assert.equal(count(read('dist/index.html'), /class="tech-tile"/g), 36);
+});
+
+test('project lane links 11 covered projects', () => {
+  const html = read('dist/index.html');
+  assert.equal(count(html, /class="lane-card"/g), 22);
+  assert.match(html, /class="lane-card"[^>]*href="\/projects\/omokboard\/"/);
+});
+
+test('duplicated lane copies are hidden from screen readers', () => {
+  assert.equal(count(read('dist/index.html'), /aria-hidden="true" class="lane-copy"/g), 2);
+});
+
+test('reduced motion rules exist', () => {
+  assert.match(readAllCss(), /prefers-reduced-motion:\s*reduce/);
+});
+
+test('headline copy is exact', () => {
+  assert.match(read('dist/index.html'), /끝까지 배포합니다\./);
+});

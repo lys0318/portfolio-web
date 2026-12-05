@@ -1,0 +1,61 @@
+---
+import Aurora from './Aurora.astro';
+import TechLane from './TechLane.astro';
+import ProjectLane from './ProjectLane.astro';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <Aurora />
+  <div class="inner wrap">
+    <p class="badge"><i aria-hidden="true"></i>이윤성 · Developer</p>
+    <h1 id="hero-title">
+      <span class="nb">AI와 함께 만들고,</span> <span class="nb">직접 재서 검증하고,</span><br />
+      <span class="grad">끝까지 배포합니다.</span>
+    </h1>
+    <p class="lead">버스가 없어 못 탄 수요를 찾는 대시보드부터 하루 120명이 쓰는 보드게임 사이트까지, 14개 프로젝트를 만들고 운영했습니다.</p>
+    <div class="cta">
+      <a class="pill w" href="#projects">프로젝트 보기</a>
+      <a class="pill o" href="/portfolio.pdf" download="이윤성_포트폴리오_2026.pdf">PDF 포트폴리오 <span aria-hidden="true">↓</span></a>
+    </div>
+  </div>
+  <div class="lanes">
+    <TechLane />
+    <ProjectLane />
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative; overflow: hidden; isolation: isolate;
+    min-height: max(100svh, 760px);
+    display: flex; flex-direction: column;
+    padding-top: 64px;
+  }
+  .inner {
+    position: relative; z-index: 1; flex: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    padding-block: clamp(40px, 7vh, 80px) 28px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 14px; font-weight: 600; color: #ece7f4;
+    padding: 7px 15px; border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06);
+  }
+  .badge i { width: 7px; height: 7px; border-radius: 50%; background: #3fcf8e; animation: ping 2.2s infinite; }
+  @keyframes ping {
+    0% { box-shadow: 0 0 0 0 rgba(63, 207, 142, 0.55); }
+    70%, 100% { box-shadow: 0 0 0 8px rgba(63, 207, 142, 0); }
+  }
+  h1 {
+    margin-top: 22px;
+    font-size: clamp(34px, 5.4vw, 68px); font-weight: 820; line-height: 1.16; letter-spacing: -0.035em;
+  }
+  .nb { display: inline-block; }
+  .lead { margin-top: 20px; max-width: 600px; color: var(--muted); font-size: clamp(15.5px, 1.6vw, 18px); line-height: 1.7; }
+  .cta { margin-top: 30px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .lanes { position: relative; z-index: 1; display: grid; gap: 6px; padding-bottom: 8px; }
+  @media (max-width: 640px) {
+    .hero { min-height: auto; }
+    .inner { padding-block: 56px 24px; }
+  }
+</style>

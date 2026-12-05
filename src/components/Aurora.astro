@@ -1,0 +1,31 @@
+---
+// 떠다니는 빛 배경. 부모가 position: relative + overflow: hidden 이어야 한다.
+---
+<div class="aurora" aria-hidden="true" data-motion>
+  <span class="b1"></span><span class="b2"></span><span class="b3"></span>
+</div>
+
+<style>
+  .aurora { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .aurora::after {
+    /* 아래쪽을 배경색으로 녹여 다음 섹션과 이어지게 */
+    content: ''; position: absolute; inset: auto 0 0; height: 40%;
+    background: linear-gradient(to bottom, transparent, var(--bg));
+  }
+  span {
+    position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.5; will-change: transform;
+    width: min(46vw, 620px); aspect-ratio: 1;
+  }
+  .b1 { background: var(--g1); top: -22%; left: 4%; animation: driftA 14s ease-in-out infinite alternate; }
+  .b2 { background: var(--g2); top: 12%; right: -12%; animation: driftB 16s ease-in-out infinite alternate; }
+  .b3 { background: #7c3aed; bottom: -30%; left: 26%; animation: driftC 18s ease-in-out infinite alternate; }
+  @keyframes driftA { to { transform: translate(18vw, 10vh) scale(1.15); } }
+  @keyframes driftB { to { transform: translate(-20vw, -8vh) scale(0.9); } }
+  @keyframes driftC { to { transform: translate(14vw, -12vh) scale(1.2); } }
+  @media (max-width: 640px) {
+    span { width: 80vw; filter: blur(70px); opacity: 0.45; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    span { animation: none; }
+  }
+</style>
