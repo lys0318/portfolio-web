@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
+import Activity from '../components/Activity.astro';
 ---
 <Base
   title="이윤성 — 개발자 포트폴리오"
@@ -11,15 +12,16 @@ import ProjectGrid from '../components/ProjectGrid.astro';
   <Hero />
   <About />
   <ProjectGrid />
-  <section id="activity"></section>
+  <Activity />
   <section id="how"></section>
   <section id="contact"></section>
 </Base>
 
 <script>
-  import { pauseOffscreen, countUp, bindFilter, bindTilt } from '../scripts/motion';
+  import { pauseOffscreen, countUp, bindFilter, bindTilt, bindActivityPanel } from '../scripts/motion';
   pauseOffscreen('[data-motion]');
   document.querySelectorAll<HTMLElement>('[data-to]').forEach(countUp);
   bindFilter(document.querySelector<HTMLElement>('[data-grid]')!);
   bindTilt('.project-card');
+  bindActivityPanel(document.querySelector<HTMLElement>('[data-activity-root]')!);
 </script>

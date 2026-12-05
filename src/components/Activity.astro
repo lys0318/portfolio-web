@@ -1,0 +1,186 @@
+---
+import { education, activities, timeline, type Activity } from '../data/activities';
+
+const KIND = { award: '수상·선정', contest: '대회·출품', project: '프로젝트' } as const;
+const pad = (n: number) => String(n).padStart(2, '0');
+const when = (a: Activity) =>
+  a.months ? `2026.${pad(a.months[0])}${a.months[1] ? ` – ${pad(a.months[1])}` : ''}` : undefined;
+const awards = activities.filter((a) => a.kind === 'award');
+const contests = activities.filter((a) => a.kind === 'contest');
+const items = timeline();
+const MONTHS = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+---
+<section id="activity" class="section" data-activity-root>
+  <div class="wrap">
+    <p class="eyebrow-label">Activity</p>
+    <h2 class="section-title">활동과 기록</h2>
+    <p class="section-lead">학력, 수상, 대회와 2026년의 기록입니다. 항목을 누르면 자세한 내용이 열립니다.</p>
+
+    <div class="top">
+      <article class="edu">
+        <div>
+          <p class="label">학력</p>
+          <h3>{education.school}</h3>
+          <p class="major">{education.major}</p>
+        </div>
+        <p class="detail">{education.detail}</p>
+      </article>
+
+      <div class="lists">
+        <div>
+          <p class="label">수상 · 선정</p>
+          <ul class="rows">
+            {awards.map((a) => (
+              <li>
+                <button type="button" class="row" data-activity={a.id}>
+                  <span class="t">{a.title}</span>
+                  <span class="r">{a.result}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <p class="label">대회 · 출품</p>
+          <ul class="chips">
+            {contests.map((a) => (
+              <li>
+                <button type="button" class="ct" data-activity={a.id}>
+                  {a.title}{a.result && <small>{a.result}</small>}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl">
+      <p class="label">2026년의 기록</p>
+      <ol class="axis" aria-hidden="true">{MONTHS.map((m) => <li>{pad(m)}</li>)}</ol>
+      <ol class="track">
+        {items.map((a) => {
+          const [s, e] = a.months!;
+          return (
+            <li style={`grid-column: ${s - 2} / span ${e ? e - s + 1 : 1}`} class={`k-${a.kind}`}>
+              <button type="button" class="tl-item" data-activity={a.id}>
+                <span class="m">{when(a)}</span>
+                <span class="t">{a.title}</span>
+                {a.result && <span class="r">{a.result}</span>}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </div>
+
+  {activities.map((a) => (
+    <template id={`act-${a.id}`}>
+      <p class="p-kind">{KIND[a.kind]}</p>
+      <h3 class="p-title">{a.title}</h3>
+      <dl class="p-meta">
+        {when(a) && <><dt>시기</dt><dd>{when(a)}</dd></>}
+        {a.result && <><dt>결과</dt><dd>{a.result}</dd></>}
+        {a.role && <><dt>역할</dt><dd>{a.role}</dd></>}
+      </dl>
+      {a.desc && <p class="p-desc">{a.desc}</p>}
+      {a.project && <a class="pill w p-link" href={`/projects/${a.project}/`}>프로젝트 보기 →</a>}
+    </template>
+  ))}
+
+  <dialog class="act-panel" aria-label="활동 상세">
+    <button type="button" class="close" aria-label="닫기" data-close>✕</button>
+    <div class="p-body"></div>
+  </dialog>
+</section>
+
+<style>
+  .label { font-size: 13px; font-weight: 700; color: var(--faint); letter-spacing: 0.04em; margin-bottom: 12px; }
+  .top { margin-top: 44px; display: grid; gap: 34px; }
+  .edu {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 32px; flex-wrap: wrap;
+    padding: 28px 30px; border-radius: 18px; border: 1px solid rgba(240, 69, 143, 0.3);
+    background: linear-gradient(160deg, rgba(255, 122, 61, 0.12), rgba(139, 92, 246, 0.12) 70%), var(--bg-2);
+  }
+  .edu h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; }
+  .major { margin-top: 6px; font-size: 16.5px; font-weight: 600; }
+  .detail { font-size: 15px; color: var(--muted); }
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+  .rows { display: grid; gap: 8px; }
+  .row {
+    width: 100%; min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 0 18px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); text-align: left;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+  }
+  .row:hover { border-color: var(--line-2); background: var(--surface-2); transform: translateX(4px); }
+  .row .t { font-size: 15.5px; font-weight: 650; }
+  .row .r { font-size: 13px; font-weight: 700; color: #ffd2bd; white-space: nowrap; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ct {
+    min-height: 44px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface);
+    font-size: 14.5px; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; text-align: left;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .ct:hover { border-color: var(--line-2); background: var(--surface-2); }
+  .ct small { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  .tl { margin-top: 56px; }
+  .axis, .track { display: grid; grid-template-columns: repeat(10, 1fr); gap: 8px; }
+  .axis { border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .axis li { font-size: 13px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .axis li::after { content: '월'; font-weight: 500; margin-left: 1px; }
+  .track { grid-auto-flow: row dense; margin-top: 14px; row-gap: 8px; }
+  .tl-item {
+    width: 100%; height: 100%; text-align: left; padding: 10px 12px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface); position: relative;
+    display: flex; flex-direction: column; gap: 2px; transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+  }
+  .tl-item::before { content: ''; position: absolute; left: 12px; right: 12px; top: -1px; height: 2px; border-radius: 2px; background: var(--line-2); }
+  .tl-item:hover { border-color: var(--line-2); background: var(--surface-2); transform: translateY(-3px); }
+  .k-award .tl-item, .k-contest .tl-item { border-color: rgba(240, 69, 143, 0.3); }
+  .k-award .tl-item::before, .k-contest .tl-item::before { background: var(--g2); }
+  .tl-item .m { display: none; font-size: 12px; color: var(--faint); font-weight: 700; }
+  .tl-item .t { font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+  .tl-item .r { font-size: 12px; color: #ffd2bd; font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .lists { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .axis { display: none; }
+    .track { display: grid; grid-template-columns: 1fr; border-left: 1px solid var(--line); padding-left: 18px; margin-left: 4px; }
+    .track li { grid-column: auto !important; }
+    .tl-item::before { left: -22px; right: auto; top: 16px; width: 7px; height: 7px; border-radius: 50%; }
+    .tl-item .m { display: block; }
+  }
+
+  /* 상세 패널: 데스크톱은 오른쪽에서, 휴대폰은 아래에서 */
+  .act-panel {
+    position: fixed; inset: 0 0 0 auto; margin: 0; height: 100dvh; max-height: 100dvh;
+    width: min(440px, 92vw); max-width: none; padding: 64px 32px 32px;
+    border: 0; border-left: 1px solid var(--line); background: #141218; color: var(--text);
+    box-shadow: -30px 0 80px rgba(0, 0, 0, 0.5);
+  }
+  .act-panel[open] { animation: slideIn 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .act-panel::backdrop { background: rgba(5, 4, 8, 0.6); backdrop-filter: blur(3px); }
+  @keyframes slideIn { from { transform: translateX(40px); opacity: 0; } }
+  .close {
+    position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border-radius: 50%;
+    border: 1px solid var(--line); font-size: 16px; color: var(--muted);
+  }
+  .close:hover { color: var(--text); border-color: var(--line-2); }
+  .act-panel :global(.p-kind) { font-size: 13px; font-weight: 700; color: var(--faint); }
+  .act-panel :global(.p-title) { margin-top: 6px; font-size: 26px; font-weight: 800; line-height: 1.3; letter-spacing: -0.03em; }
+  .act-panel :global(.p-meta) { margin-top: 22px; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; font-size: 15px; }
+  .act-panel :global(.p-meta dt) { color: var(--faint); }
+  .act-panel :global(.p-desc) { margin-top: 22px; font-size: 15.5px; color: var(--muted); line-height: 1.7; }
+  .act-panel :global(.p-link) { margin-top: 28px; }
+  @media (max-width: 720px) {
+    .act-panel {
+      inset: auto 0 0 0; width: 100%; height: auto; max-height: 85dvh; padding: 56px 22px 28px;
+      border-left: 0; border-top: 1px solid var(--line); border-radius: 22px 22px 0 0;
+    }
+    @keyframes slideIn { from { transform: translateY(40px); opacity: 0; } }
+  }
+</style>

@@ -65,3 +65,17 @@ test('stats show final values in html', () => {
 test('all images have alt', () => {
   for (const tag of read('dist/index.html').match(/<img[^>]*>/g)) assert.match(tag, /\salt(="|[\s>])/, tag); // 빈 alt는 Astro가 값 없는 `alt`로 출력
 });
+
+test('every activity trigger has a template', () => {
+  const html = read('dist/index.html');
+  const ids = [...html.matchAll(/data-activity="([a-z0-9-]+)"/g)].map((m) => m[1]);
+  assert.ok(ids.length >= 9);
+  for (const id of new Set(ids)) assert.ok(html.includes(`<template id="act-${id}"`), id);
+});
+
+test('education and new contests are on the page', () => {
+  const html = read('dist/index.html');
+  for (const s of ['수원대학교', '2028년 3월 졸업 예정', 'IBK 기업은행 장학생', 'SK하이닉스 AI 해커톤', '2차 예선 진출', '롯데 AX 챌린지']) assert.ok(html.includes(s), s);
+});
+
+test('activity panel is a dialog', () => assert.match(read('dist/index.html'), /<dialog[^>]*class="act-panel"/));

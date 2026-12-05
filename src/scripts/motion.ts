@@ -66,3 +66,23 @@ export function bindTilt(selector: string): void {
     });
   });
 }
+
+/** [data-activity=id] 버튼 → <template id="act-id"> 내용을 패널 하나에 채워 연다. 닫으면 누른 버튼으로 포커스가 돌아간다. */
+export function bindActivityPanel(root: HTMLElement): void {
+  const dialog = root.querySelector<HTMLDialogElement>('dialog.act-panel')!;
+  const body = dialog.querySelector<HTMLElement>('.p-body')!;
+  let opener: HTMLElement | null = null;
+  root.querySelectorAll<HTMLElement>('[data-activity]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const tpl = root.querySelector<HTMLTemplateElement>(`#act-${btn.dataset.activity}`);
+      if (!tpl) return;
+      body.replaceChildren(tpl.content.cloneNode(true));
+      dialog.setAttribute('aria-label', body.querySelector('.p-title')?.textContent ?? '활동 상세');
+      opener = btn;
+      dialog.showModal();
+    }),
+  );
+  dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); }); // 바깥(backdrop) 클릭
+  dialog.addEventListener('close', () => opener?.focus());
+}
