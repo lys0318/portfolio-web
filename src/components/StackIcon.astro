@@ -1,0 +1,35 @@
+---
+import { iconFor } from '../lib/stack';
+
+interface Props {
+  name: string;
+  size?: number;
+  showLabel?: boolean;
+}
+const { name, size = 24, showLabel = false } = Astro.props;
+const icon = iconFor(name);
+---
+{icon === null ? (
+  <span class="chip">{name}</span>
+) : (
+  <span class="stack-icon" title={name}>
+    {icon.path ? (
+      <svg viewBox="0 0 24 24" width={size} height={size} role="img" aria-label={name}>
+        <path d={icon.path} fill={icon.color} />
+      </svg>
+    ) : (
+      <span class="wordmark" style={`color:${icon.color};font-size:${Math.round(size * 0.62)}px;height:${size}px`} aria-label={name}>{name}</span>
+    )}
+    {showLabel && <small>{name}</small>}
+  </span>
+)}
+
+<style>
+  .stack-icon { display: inline-flex; flex-direction: column; align-items: center; gap: 7px; }
+  .wordmark { display: inline-flex; align-items: center; font-weight: 850; letter-spacing: -0.02em; line-height: 1; }
+  small { font-size: 11.5px; color: var(--muted); white-space: nowrap; line-height: 1; }
+  .chip {
+    display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface); font-size: 13px; color: var(--muted); white-space: nowrap;
+  }
+</style>
