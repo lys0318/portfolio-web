@@ -44,3 +44,24 @@ test('reduced motion rules exist', () => {
 test('headline copy is exact', () => {
   assert.match(read('dist/index.html'), /끝까지 배포합니다\./);
 });
+
+test('grid shows 14 cards linking to detail pages', () => {
+  const html = read('dist/index.html');
+  assert.equal(count(html, /class="project-card"/g), 14);
+  for (const s of SLUGS) assert.match(html, new RegExp(`class="project-card"[^>]*href="/projects/${s}/"`));
+});
+
+test('every card has a known category', () => {
+  const cats = [...read('dist/index.html').matchAll(/class="project-card"[^>]*data-cat="([a-z]+)"/g)].map((m) => m[1]);
+  assert.equal(cats.length, 14);
+  assert.ok(cats.every((c) => ['web', 'ai', 'tool'].includes(c)));
+});
+
+test('stats show final values in html', () => {
+  const html = read('dist/index.html');
+  for (const v of ['14', '6', '670+', '64%']) assert.ok(html.includes(`data-to="${v}"`), v);
+});
+
+test('all images have alt', () => {
+  for (const tag of read('dist/index.html').match(/<img[^>]*>/g)) assert.match(tag, /\salt(="|[\s>])/, tag); // 빈 alt는 Astro가 값 없는 `alt`로 출력
+});

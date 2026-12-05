@@ -1,0 +1,38 @@
+---
+const stats = [
+  { to: '14', label: '프로젝트', sub: '공공데이터 · AI 에이전트 · 웹 · 앱' },
+  { to: '6', label: '운영 중인 서비스·도구', sub: 'Google Play 앱 · 플러그인 포함' },
+  { to: '670+', label: '커밋', sub: '개인 레포 507 + AI화성챌린지 163' },
+  { to: '64%', label: 'Claude 공동작업 커밋', sub: '431 / 670 · Codex 작업은 미집계', accent: true },
+];
+---
+<section id="about" class="section">
+  <div class="wrap">
+    <p class="eyebrow-label">About</p>
+    <h2 class="section-title">아이디어를 실제로 동작하는 서비스로 만들고,<br class="br" /> 그 결과를 숫자로 확인하는 사람입니다.</h2>
+    <ul class="stats">
+      {stats.map((s) => (
+        <li class={s.accent ? 'stat accent' : 'stat'}>
+          <span class="v" data-to={s.to}>{s.to}</span>
+          <span class="k">{s.label}</span>
+          <span class="sub">{s.sub}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .stats { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .stat {
+    position: relative; padding: 26px 24px 24px; border-radius: var(--radius);
+    border: 1px solid var(--line); background: var(--surface);
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .stat.accent { background: linear-gradient(160deg, rgba(255, 122, 61, 0.14), rgba(139, 92, 246, 0.14)); border-color: rgba(240, 69, 143, 0.35); }
+  .v { font-size: clamp(40px, 4.6vw, 56px); font-weight: 820; letter-spacing: -0.04em; line-height: 1.05; }
+  .k { margin-top: 8px; font-size: 16px; font-weight: 700; }
+  .sub { font-size: 13.5px; color: var(--faint); }
+  @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .br { display: none; } .stat { padding: 20px 18px; } }
+</style>

@@ -7,3 +7,62 @@ export function pauseOffscreen(selector: string): void {
   });
   els.forEach((el) => io.observe(el));
 }
+
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** data-to="670+" 같은 값을 화면에 들어올 때 0부터 올린다. HTML에는 이미 최종값이 있다. */
+export function countUp(el: HTMLElement): void {
+  const m = /^([\d,]+)(.*)$/.exec(el.dataset.to ?? '');
+  if (!m || reduced() || !('IntersectionObserver' in window)) return;
+  const target = Number(m[1].replace(/,/g, ''));
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / 1200);
+      el.textContent = Math.round(target * (1 - (1 - t) ** 3)).toLocaleString('ko-KR') + m[2];
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, { threshold: 0.6 });
+  io.observe(el);
+}
+
+/** 분류 칩: [data-filter] 버튼이 카드 [data-cat]을 거른다. */
+export function bindFilter(root: HTMLElement): void {
+  const chips = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = root.querySelectorAll<HTMLElement>('[data-cat]');
+  chips.forEach((chip) =>
+    chip.addEventListener('click', () => {
+      const key = chip.dataset.filter;
+      const apply = () => {
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        cards.forEach((card) => card.closest('li')!.toggleAttribute('hidden', key !== 'all' && card.dataset.cat !== key));
+      };
+      if (document.startViewTransition && !reduced()) document.startViewTransition(apply);
+      else apply();
+    }),
+  );
+}
+
+/** 마우스를 따라 카드가 최대 6° 기울고 빛이 따라온다. 터치·움직임 줄이기에서는 동작하지 않는다. */
+export function bindTilt(selector: string): void {
+  if (reduced()) return;
+  document.querySelectorAll<HTMLElement>(selector).forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--ry', `${(x - 0.5) * 12}deg`);
+      card.style.setProperty('--rx', `${(0.5 - y) * 12}deg`);
+      card.style.setProperty('--mx', `${x * 100}%`);
+      card.style.setProperty('--my', `${y * 100}%`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  });
+}
