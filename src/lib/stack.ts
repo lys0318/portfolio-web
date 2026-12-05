@@ -25,6 +25,9 @@ const WORDMARK: Record<string, string> = { AWS: '#FF9900', Codex: '#FFFFFF' };
 const TEXT_ONLY = new Set([
   'PaddleOCR', 'React Native', 'Canvas', 'SVG', 'D1', 'Durable Objects', 'Workers', 'Lightsail', 'EC2', 'Fargate',
   'AWS Batch', 'Edge Functions', 'Gemini API', 'Claude API', 'Vanilla JS', 'Leaflet', 'Chart.js',
+  'S3', 'YuNet', 'Colab', 'Sentry', 'GA4', 'SQLAlchemy', 'MySQL', 'JWT', 'Tesseract.js', 'Tailwind CSS', 'Vercel',
+  'Netlify', 'KIS Open API', 'DART API', 'Telegram', '공공데이터포털', '카카오 로컬 API', 'uv', 'pytest',
+  '서울 실시간 도시데이터',
 ]);
 
 export const TECH_LANE = [
