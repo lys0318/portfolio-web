@@ -32,6 +32,6 @@ npm run build    # dist/ 생성
 npm run font
 ```
 
-## 배포 전에 할 일
+## 배포
 
-`astro.config.mjs`의 `site`는 자리표시자(`https://example.pages.dev`)입니다. 실제 주소로 바꿔야 링크 미리보기 이미지와 검색엔진 정본 주소가 맞게 나옵니다.
+https://portfolio-web-8ut.pages.dev (Cloudflare Pages). 주소가 바뀌면 `astro.config.mjs`의 `site`도 바꿔야 링크 미리보기 이미지와 검색엔진 정본 주소가 맞게 나옵니다.

@@ -56,9 +56,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .wrap { width: 100%; max-width: var(--maxw); margin-inline: auto; padding-inline: var(--pad); }
 .section { position: relative; padding-block: clamp(88px, 12vw, 140px); }
-/* 화면 밖 섹션은 배치를 미룬다: 한글 폰트 조각이 도착할 때마다 페이지 전체를 다시 배치하던 비용을 줄임 */
+/* 화면 밖 섹션은 배치를 미뤄 첫 로딩을 가볍게 한다. 단 #바로가기는 자리 추정이 틀려 엉뚱한 곳에 멈추므로 Base의 스크립트가 cv-off로 끈다 */
 .section { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
-.eyebrow-label { font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.cv-off .section { content-visibility: visible; }
 .section-title { font-size: clamp(30px, 4.2vw, 46px); font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
 .section-lead { color: var(--muted); font-size: clamp(15px, 1.5vw, 17px); max-width: 640px; margin-top: 14px; }
 

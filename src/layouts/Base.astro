@@ -6,8 +6,9 @@ interface Props {
   title: string;
   description: string;
   ogImage?: string;
+  noindex?: boolean;
 }
-const { title, description, ogImage } = Astro.props;
+const { title, description, ogImage, noindex } = Astro.props;
 const og = new URL(ogImage ?? '/og-default.png', Astro.site).href;
 const url = new URL(Astro.url.pathname, Astro.site).href;
 ---
@@ -19,8 +20,11 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* #바로가기로 들어오거나 같은 페이지 #링크를 누르면 섹션 배치 미루기(global.css)를 끈다 */}
+    <script is:inline>(function(){var d=document.documentElement,off=function(){d.classList.add('cv-off')};if(location.hash)off();addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="#"]');if(a&&a.pathname===location.pathname)off()},true)})()</script>
     <link rel="preload" href="/fonts/pretendard-subset.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#0e0d10" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="이윤성 포트폴리오" />

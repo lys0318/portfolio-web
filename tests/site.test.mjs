@@ -141,3 +141,24 @@ test('site font is one subset that covers every character the pages use', () => 
     for (const ch of read(`dist/${f}`)) if (ch.codePointAt(0) > 0x7e && !chars.has(ch)) missing.add(ch);
   assert.deepEqual([...missing], [], '글자가 늘었으면 `npm run font`로 폰트를 다시 만드세요');
 });
+
+test('absolute URLs use the deployed domain', () => {
+  const html = read('dist/projects/omokboard/index.html');
+  assert.match(html, /<link rel="canonical" href="https:\/\/portfolio-web-8ut\.pages\.dev\/projects\/omokboard\/"/);
+  assert.match(html, /<meta property="og:image" content="https:\/\/portfolio-web-8ut\.pages\.dev\//);
+});
+
+test('deep links switch off section render-skipping (else /#contact stops short on phones)', () => {
+  const css = readAllCss();
+  assert.match(css, /\.section\{[^}]*content-visibility:auto/);
+  assert.match(css, /\.cv-off \.section\{content-visibility:visible\}/);
+  const head = read('dist/index.html').split('</head>')[0];
+  const js = (head.match(/<script>[\s\S]*?<\/script>/g) || []).join('');
+  assert.ok(js.includes('location.hash') && js.includes('cv-off'), 'head script must add cv-off for hash loads');
+});
+
+test('unknown paths get a real 404 page', () => {
+  const html = read('dist/404.html');
+  assert.match(html, /href="\/"/);
+  assert.match(html, /<meta name="robots" content="noindex"/);
+});
