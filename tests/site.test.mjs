@@ -114,8 +114,20 @@ test('prev/next chain covers all projects', () => {
 });
 
 test('private repos are labeled', () => {
-  assert.match(read('dist/projects/privacy-lens/index.html'), /비공개 저장소/);
+  assert.match(read('dist/projects/bankis-bot/index.html'), /비공개 저장소/);
   assert.match(read('dist/projects/omokboard/index.html'), /github\.com\/lys0318\/Omokboard/);
+});
+
+test('team projects link live site and every repo', () => {
+  const hw = read('dist/projects/hwaseong/index.html');
+  assert.match(hw, /href="https:\/\/hwaseong-dashboard\.pages\.dev"/);
+  assert.match(hw, /href="https:\/\/github\.com\/2026-AIHwaseong-project\/hwaseong-dashboard"[^>]*>프론트엔드 GitHub/);
+  assert.match(hw, /href="https:\/\/github\.com\/2026-AIHwaseong-project\/hwaseong-dashboard-backend"[^>]*>백엔드 GitHub/);
+  assert.doesNotMatch(hw, /비공개 저장소/);
+  const pl = read('dist/projects/privacy-lens/index.html');
+  assert.match(pl, /href="https:\/\/privacy-lens\.2jang\.dev"/);
+  assert.match(pl, /href="https:\/\/github\.com\/2026-usw-project\/privacy-lens"/);
+  assert.doesNotMatch(pl, /비공개 저장소/);
 });
 
 test('og default image exists', () => assert.ok(statSync('dist/og-default.png').size > 10_000));

@@ -19,7 +19,8 @@ const projects = defineCollection({
       // 모르는 기술 이름이면 iconFor가 throw → 빌드 실패 (아이콘이 조용히 빠지지 않게)
       stack: z.array(z.string()).superRefine((names) => names.forEach((n) => iconFor(n))),
       live: z.array(z.object({ label: z.string(), href: z.string().url() })).optional(),
-      repo: z.string().url().nullable(),
+      // 저장소가 여럿이면(프론트·백엔드) 이름을 붙인 목록으로 쓴다
+      repo: z.union([z.string().url(), z.array(z.object({ label: z.string(), href: z.string().url() }))]).nullable(),
       cover: image().optional(),
       gallery: z.array(image()).default([]),
     }),

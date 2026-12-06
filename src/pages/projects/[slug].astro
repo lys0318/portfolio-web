@@ -50,7 +50,9 @@ const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpg',
           {d.live?.map((l) => (
             <a class="pill w" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>
           ))}
-          {d.repo ? (
+          {Array.isArray(d.repo) ? d.repo.map((r) => (
+            <a class="pill o" href={r.href} target="_blank" rel="noopener noreferrer">{r.label} ↗</a>
+          )) : d.repo ? (
             <a class="pill o" href={d.repo} target="_blank" rel="noopener noreferrer">GitHub 저장소 ↗</a>
           ) : (
             <span class="private">비공개 저장소</span>

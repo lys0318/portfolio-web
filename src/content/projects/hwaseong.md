@@ -13,7 +13,11 @@ stats:
   - { value: "4.8 → 5.3ms", label: "AI가 '빨라진다'던 수정의 실측 → 되돌림" }
   - { value: "786칸", label: "1km 격자 × 4개 시간대" }
 stack: [Python, FastAPI, pandas, scikit-learn, Gemini, Vanilla JS, SVG, Cloudflare, EC2]
-repo: null
+live:
+  - { label: hwaseong-dashboard.pages.dev, href: "https://hwaseong-dashboard.pages.dev" }
+repo:
+  - { label: 프론트엔드 GitHub, href: "https://github.com/2026-AIHwaseong-project/hwaseong-dashboard" }
+  - { label: 백엔드 GitHub, href: "https://github.com/2026-AIHwaseong-project/hwaseong-dashboard-backend" }
 cover: ../../assets/shots/mars_map.jpg
 gallery: [../../assets/shots/mars_map.jpg, ../../assets/shots/mars_sim.jpg, ../../assets/shots/mars_report.jpg, ../../assets/shots/mars_bot.jpg]
 ---

@@ -11,7 +11,9 @@ stats:
   - { value: "1.3~2.3초", label: "GPU 환경 사진 한 장 분석 (CPU에선 OCR만 약 7초)" }
   - { value: "4종", label: "찾아 가리는 개인정보 물건" }
 stack: [Python, FastAPI, PaddleOCR, YOLO, YuNet, Colab]
-repo: null
+live:
+  - { label: privacy-lens.2jang.dev, href: "https://privacy-lens.2jang.dev" }
+repo: https://github.com/2026-usw-project/privacy-lens
 cover: ../../assets/shots/pl_review.jpg
 gallery: [../../assets/shots/pl_review.jpg, ../../assets/shots/pl_compare.jpg, ../../assets/shots/pl_home.jpg]
 ---
